@@ -10,6 +10,7 @@ from .pekao import PekaoProvider
 from .erste import ErsteProvider
 from .pkobp import PkoBpProvider
 from .ing import IngProvider
+from .mbank import MbankProvider
 
 # this is cool but we need to explicitly import the providers for static intellisense
 #for module in pkgutil.iter_modules(__path__):
@@ -31,4 +32,5 @@ __all__ = [
     "ErsteProvider",
     "PkoBpProvider",
     "IngProvider",
+    "MbankProvider",
 ]
