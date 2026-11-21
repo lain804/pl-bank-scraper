@@ -19,6 +19,7 @@ from bank_scraper.constants import *
 logger = logger.bind(provider="PEKAO")
 
 class PekaoProvider(RateProvider):
+    # The XML API can omit today's rates, but the initial page already contains them.
     @staticmethod
     def get_rates():
         url = "https://www.pekao.com.pl/kursy-walut/lista-walut"
@@ -28,7 +29,7 @@ class PekaoProvider(RateProvider):
                 url=url
             )
             r.raise_for_status()
-            logger.debug(f"{r.status_code} {r.response_size} {r.url}")
+            logger.debug(f"{r.url} {r.status_code} {r.response_size}")
         except Exception as e:
             logger.exception(f"Failed to get rates XML {e}")
             exit(EXIT_FAILURE)
@@ -71,6 +72,8 @@ class PekaoProvider(RateProvider):
                 buy=Decimal(str(currency["sellOffer"])),
                 sell=Decimal(str(currency["purchaseOffer"]))
             )
+            if rate.buy == Decimal("0") and rate.sell == Decimal("0"):
+                continue
             rates[currency["currencyISOCode"]] = rate
 
         return rates

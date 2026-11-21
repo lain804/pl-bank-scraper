@@ -6,6 +6,9 @@ from bank_scraper.models import (
     ExchangeRate
 )
 from bank_scraper.providers.base import RateProvider
+from loguru import logger
+
+logger = logger.bind(provider="ERSTE")
 
 class ErsteProvider(RateProvider):
     @staticmethod
@@ -45,6 +48,9 @@ class ErsteProvider(RateProvider):
                 buy=Decimal(bank_sell_price),
                 sell=Decimal(bank_buy_price)
             )
+
+            if rate.buy == Decimal("0") and rate.sell == Decimal("0"):
+                continue
 
             rates[iso_currency] = rate
 
