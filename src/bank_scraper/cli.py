@@ -1,9 +1,10 @@
-import sys
 import json
+import sys
+from dataclasses import asdict
 
 from loguru import logger
 
-from bank_scraper.providers import *
+from bank_scraper.providers import PROVIDERS
 
 def main():
     logger.remove()
@@ -12,7 +13,7 @@ def main():
     for provider in PROVIDERS:
         print(
             json.dumps(
-                provider.get_rates(),
+                {currency: asdict(rate) for currency, rate in provider.get_rates().items()},
                 indent=4,
                 default=str
             )

@@ -1,7 +1,8 @@
+from dataclasses import dataclass
 from decimal import Decimal
-from typing import TypedDict
 
-class ExchangeRate(TypedDict):
+@dataclass
+class ExchangeRate:
     buy: Decimal # Customer buys at this rate
     sell: Decimal # Customer sells at this rate
 

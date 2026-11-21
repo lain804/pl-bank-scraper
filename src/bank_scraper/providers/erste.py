@@ -31,19 +31,20 @@ class ErsteProvider(RateProvider):
             if rates.get(iso_currency) != None:
                 continue
 
-            bank_buy_price = Decimal(currency.find(
+            bank_buy_price = currency.find(
                 "td",
                 class_="exchangeRates__buy"
-            ).text)
+            ).text
 
-            bank_sell_price = Decimal(currency.find(
+            bank_sell_price = currency.find(
                 "td",
                 class_="exchangeRates__sell"
-            ).text)
+            ).text
 
-            rate = ExchangeRate()
-            rate["buy"] = bank_sell_price
-            rate["sell"] = bank_buy_price
+            rate = ExchangeRate(
+                buy=Decimal(bank_sell_price),
+                sell=Decimal(bank_buy_price)
+            )
 
             rates[iso_currency] = rate
 

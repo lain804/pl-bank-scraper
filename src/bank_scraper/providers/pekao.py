@@ -67,9 +67,10 @@ class PekaoProvider(RateProvider):
         rates: Rates = {}
 
         for currency in rates_deserialized:
-            rate = ExchangeRate()
-            rate["buy"] = Decimal(str(currency["sellOffer"]))
-            rate["sell"] = Decimal(str(currency["purchaseOffer"]))
+            rate = ExchangeRate(
+                buy=Decimal(str(currency["sellOffer"])),
+                sell=Decimal(str(currency["purchaseOffer"]))
+            )
             rates[currency["currencyISOCode"]] = rate
 
         return rates
