@@ -4,8 +4,11 @@
 import inspect
 
 from bank_scraper.providers.base import RateProvider
+
+# providers
 from .pekao import PekaoProvider
 from .erste import ErsteProvider
+from .pkobp import PkoBpProvider
 
 # this is cool but we need to explicitly import the providers for static intellisense
 #for module in pkgutil.iter_modules(__path__):
@@ -24,5 +27,6 @@ __all__ = [
     "RateProvider",
     "PROVIDERS",
     "PekaoProvider",
-    "ErsteProvider"
+    "ErsteProvider",
+    "PkoBpProvider",
 ]
