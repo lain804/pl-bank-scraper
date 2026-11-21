@@ -1,4 +1,5 @@
 import json
+import logging
 import sys
 from dataclasses import asdict
 
@@ -6,6 +7,9 @@ from loguru import logger
 
 from bank_scraper.performance import measure_time
 from bank_scraper.providers import PROVIDERS
+
+logging.getLogger("scrapling").setLevel(logging.WARNING)
+
 
 @measure_time
 def main():
