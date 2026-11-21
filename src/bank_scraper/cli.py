@@ -4,8 +4,10 @@ from dataclasses import asdict
 
 from loguru import logger
 
+from bank_scraper.performance import measure_time
 from bank_scraper.providers import PROVIDERS
 
+@measure_time
 def main():
     logger.remove()
     logger.add(sys.stderr, level="INFO")
