@@ -19,6 +19,7 @@ from .credit_agricole import CreditAgricoleProvider
 from .nest import NestProvider
 from .bgk import BgkProvider
 from .citihandlowy import CitiHandlowyProvider
+from .velobank import VeloBankProvider
 
 # this is cool but we need to explicitly import the providers for static intellisense
 #for module in pkgutil.iter_modules(__path__):
@@ -49,4 +50,5 @@ __all__ = [
     "NestProvider",
     "BgkProvider",
     "CitiHandlowyProvider",
+    "VeloBankProvider",
 ]
