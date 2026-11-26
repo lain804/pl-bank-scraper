@@ -1,6 +1,6 @@
 # Bank Scraper
 
-Collects currency buy/sell rates in PLN from Pekao, Erste, PKO BP, ING, mBank, BNP Paribas, Alior Bank, Bank Millennium, DNB, Credit Agricole, Nest Bank, and BGK.
+Collects currency buy/sell rates in PLN from Pekao, Erste, PKO BP, ING, mBank, BNP Paribas, Alior Bank, Bank Millennium, DNB, Credit Agricole, Nest Bank, BGK, and Citi Handlowy.
 
 From the project directory, run:
 
