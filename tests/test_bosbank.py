@@ -8,9 +8,9 @@ from bank_scraper.providers import PROVIDERS, BosBankProvider
 
 
 class BosBankProviderTests(unittest.TestCase):
-    @patch("bank_scraper.providers.bosbank.requests.post")
+    @patch("bank_scraper.providers.bosbank.StealthyFetcher.fetch")
     @patch("bank_scraper.providers.bosbank.datetime")
-    def test_posts_each_date_through_seventh_day_and_uses_cash_quotes(self, clock, post):
+    def test_fetches_each_date_through_seventh_day_and_uses_cash_quotes(self, clock, fetch):
         today = datetime(2026, 11, 26)
         clock.now.return_value = today
         page = """
@@ -28,10 +28,10 @@ class BosBankProviderTests(unittest.TestCase):
                     <td>1.10</td><td>1.20</td><td>0,10</td><td>0,000000</td><td>0,000000</td><td>1.15</td></tr>
             </tbody></table>
         """
-        post.side_effect = [
-            Mock(status_code=200, text='<div class="exchange-rates__empty"></div>'),
-            *[Mock(status_code=404) for _ in range(6)],
-            Mock(status_code=200, text=page),
+        fetch.side_effect = [
+            Mock(status=200, html_content='<div class="exchange-rates__empty"></div>'),
+            *[Mock(status=404) for _ in range(6)],
+            Mock(status=200, html_content=page),
         ]
 
         self.assertIn(BosBankProvider, PROVIDERS)
@@ -39,20 +39,28 @@ class BosBankProviderTests(unittest.TestCase):
             "EUR": ExchangeRate(buy=Decimal("4.50"), sell=Decimal("4.10")),
             "JPY": ExchangeRate(buy=Decimal("0.026"), sell=Decimal("0.024")),
         })
-        self.assertEqual(post.call_args_list, [
+        self.assertEqual(fetch.call_args_list, [
             call(
                 f"https://www.bosbank.pl/kursy-walut/{(today.date() - timedelta(days=days_back)).isoformat()}",
-                impersonate="chrome",
-                timeout=30,
+                solve_cloudflare=True,
             )
             for days_back in range(8)
         ])
 
-    @patch("bank_scraper.providers.bosbank.requests.post")
-    def test_stops_after_seven_previous_days(self, post):
-        post.return_value.status_code = 404
+    @patch("bank_scraper.providers.bosbank.StealthyFetcher.fetch")
+    def test_stops_after_seven_previous_days(self, fetch):
+        fetch.return_value.status = 404
 
         with self.assertRaisesRegex(ValueError, "previous 7 days"):
             BosBankProvider.get_rates()
 
-        self.assertEqual(post.call_count, 8)
+        self.assertEqual(fetch.call_count, 8)
+
+    @patch("bank_scraper.providers.bosbank.StealthyFetcher.fetch")
+    def test_reports_http_block(self, fetch):
+        fetch.return_value.status = 403
+
+        with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
+            BosBankProvider.get_rates()
+
+        self.assertEqual(fetch.call_count, 1)

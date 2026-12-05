@@ -8,7 +8,7 @@ From the project directory, run:
 uv run scrapling install
 uv run bank-scraper
 ```
-Scrapling installs the browser dependencies for BGK. The scraper prints the collected rates.
+Scrapling installs the browser dependencies for BGK and BOŚ Bank. The scraper prints the collected rates.
 
 
 or

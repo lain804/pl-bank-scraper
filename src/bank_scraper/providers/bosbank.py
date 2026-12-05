@@ -4,7 +4,7 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
-from curl_cffi import requests
+from scrapling.fetchers import StealthyFetcher
 
 from bank_scraper.models import ExchangeRate, Rates
 from bank_scraper.providers.base import RateProvider
@@ -16,15 +16,15 @@ class BosBankProvider(RateProvider):
         today = datetime.now(ZoneInfo("Europe/Warsaw")).date()
         for days_back in range(8):
             lookup_date = today - timedelta(days=days_back)
-            response = requests.post(
+            page = StealthyFetcher.fetch(
                 f"https://www.bosbank.pl/kursy-walut/{lookup_date.isoformat()}",
-                impersonate="chrome",
-                timeout=30,
+                solve_cloudflare=True,
             )
-            if response.status_code == 404:
+            if page.status == 404:
                 continue
-            response.raise_for_status()
-            rates = BosBankProvider._parse_rates(response.text)
+            if not 200 <= page.status < 300:
+                raise RuntimeError(f"BOŚ Bank request for {lookup_date} failed with HTTP {page.status}")
+            rates = BosBankProvider._parse_rates(page.html_content)
             if rates:
                 return rates
 
