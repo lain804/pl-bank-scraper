@@ -60,8 +60,8 @@ class BosBankProvider(RateProvider):
             if re.fullmatch(r"[1-9][0-9]*", units) is None:
                 raise ValueError(f"Invalid BOŚ Bank quote quantity for {currency}")
 
-            buy = Decimal(bank_sell)
-            sell = Decimal(bank_buy)
+            buy = Decimal(bank_sell.replace(",", "."))
+            sell = Decimal(bank_buy.replace(",", "."))
             if buy == sell == 0:
                 continue
             if not (buy.is_finite() and sell.is_finite() and buy >= sell > 0):

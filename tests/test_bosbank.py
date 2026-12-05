@@ -23,9 +23,9 @@ class BosBankProviderTests(unittest.TestCase):
                 <tr><td>Strefa Euro</td><td>Euro</td><td>EUR</td><td>1</td>
                     <td>4.20</td><td>4.40</td><td>0,20</td><td>4.10</td><td>4.50</td><td>4.30</td></tr>
                 <tr><td>Japonia</td><td>Jen</td><td>JPY</td><td>100</td>
-                    <td>2.42</td><td>2.58</td><td>0,16</td><td>2.40</td><td>2.60</td><td>2.50</td></tr>
+                    <td>2.42</td><td>2.58</td><td>0,16</td><td>2,40</td><td>2,60</td><td>2.50</td></tr>
                 <tr><td>Węgry</td><td>Forint</td><td>HUF</td><td>100</td>
-                    <td>1.10</td><td>1.20</td><td>0,10</td><td>0.0</td><td>0.0</td><td>1.15</td></tr>
+                    <td>1.10</td><td>1.20</td><td>0,10</td><td>0,000000</td><td>0,000000</td><td>1.15</td></tr>
             </tbody></table>
         """
         post.side_effect = [
